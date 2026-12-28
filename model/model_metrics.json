@@ -1,0 +1,67 @@
+{
+  "selected_model": "Random Forest (Balanced)",
+  "threshold": 0.846552,
+  "dataset_rows": 6362620,
+  "fraud_rows": 8213,
+  "train_rows": 3817572,
+  "val_rows": 1272524,
+  "test_rows": 1272524,
+  "test_accuracy": 0.999994,
+  "test_precision_fraud": 1.0,
+  "test_recall_fraud": 0.9951,
+  "test_f1_fraud": 0.9976,
+  "test_roc_auc": 0.9999,
+  "test_pr_auc": 0.9988,
+  "confusion_matrix": [
+    [
+      1270881,
+      0
+    ],
+    [
+      8,
+      1635
+    ]
+  ],
+  "validation_comparison": [
+    {
+      "Model": "Logistic Regression (Balanced)",
+      "Val Threshold": 0.9999,
+      "Val Accuracy": 0.9991,
+      "Val Precision (Fraud)": 0.7557,
+      "Val Recall (Fraud)": 0.4878,
+      "Val F1 (Fraud)": 0.5929,
+      "Val ROC-AUC": 0.9889,
+      "Val PR-AUC": 0.57
+    },
+    {
+      "Model": "Decision Tree (Balanced)",
+      "Val Threshold": 0.9998,
+      "Val Accuracy": 1.0,
+      "Val Precision (Fraud)": 0.9994,
+      "Val Recall (Fraud)": 0.9957,
+      "Val F1 (Fraud)": 0.9976,
+      "Val ROC-AUC": 0.9996,
+      "Val PR-AUC": 0.9985
+    },
+    {
+      "Model": "Random Forest (Balanced)",
+      "Val Threshold": 0.8466,
+      "Val Accuracy": 1.0,
+      "Val Precision (Fraud)": 1.0,
+      "Val Recall (Fraud)": 0.9982,
+      "Val F1 (Fraud)": 0.9991,
+      "Val ROC-AUC": 1.0,
+      "Val PR-AUC": 0.9996
+    },
+    {
+      "Model": "HistGradientBoosting (Balanced)",
+      "Val Threshold": 0.9851,
+      "Val Accuracy": 1.0,
+      "Val Precision (Fraud)": 1.0,
+      "Val Recall (Fraud)": 0.9982,
+      "Val F1 (Fraud)": 0.9991,
+      "Val ROC-AUC": 1.0,
+      "Val PR-AUC": 0.9994
+    }
+  ]
+}

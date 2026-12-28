@@ -14,6 +14,7 @@ MODEL_PATH = os.path.join(BASE_DIR, "model", "fraud_model.pkl")
 bundle = joblib.load(MODEL_PATH)
 model = bundle["model"]
 THRESHOLD = float(bundle["threshold"])
+MODEL_NAME = bundle.get("model_name", "Random Forest (Balanced)")
 
 NUM_FIELDS = ["amount", "oldbalanceOrg", "newbalanceOrig", "oldbalanceDest", "newbalanceDest"]
 TYPES = ["PAYMENT", "TRANSFER", "CASH_OUT", "DEBIT", "CASH_IN"]
@@ -83,7 +84,12 @@ def predict():
 
 @app.route("/health")
 def health():
-    return jsonify({"status": "ok", "model_loaded": True, "threshold": round(THRESHOLD, 4)})
+    return jsonify({
+        "status": "ok",
+        "model_loaded": True,
+        "model_name": MODEL_NAME,
+        "threshold": round(THRESHOLD, 4),
+    })
 
 
 if __name__ == "__main__":
