@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: fraud-detect-app
+    name: fraud-detection
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
