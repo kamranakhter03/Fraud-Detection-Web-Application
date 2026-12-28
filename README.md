@@ -1,6 +1,6 @@
 # Fraud Detection Web Application
 
-A real-time **Mobile Money Transaction Fraud Detection** web application built with **Python, Scikit-learn, Flask, HTML, and CSS**. It analyzes payment type and sender/receiver account balances to estimate fraud risk and provides a clear, user-friendly summary with actionable guidance.
+<p align="justify">A real-time <strong>Mobile Money Transaction Fraud Detection</strong> web application built with <strong>Python, Scikit-learn, Flask, HTML, and CSS</strong>. It analyzes payment type and sender/receiver account balances to estimate fraud risk and provides a clear, user-friendly summary with actionable guidance.</p>
 
 > **Live Demo:** *Deployment URL will be added here once deployed.*
 
@@ -21,7 +21,7 @@ A real-time **Mobile Money Transaction Fraud Detection** web application built w
 
 ## Problem Statement
 
-Online and mobile money fraud causes serious financial losses for both customers and payment providers. Because fraudulent transactions make up only a tiny fraction of all payments, simple accuracy scores can be misleading. The goal of this project is to build a practical, easy-to-use tool that evaluates individual transactions using balance patterns and highlights suspicious activity clearly for everyday users.
+<p align="justify">Online and mobile money fraud causes serious financial losses for both customers and payment providers. Because fraudulent transactions make up only a tiny fraction of all payments, simple accuracy scores can be misleading. The goal of this project is to build a practical, easy-to-use tool that evaluates individual transactions using balance patterns and highlights suspicious activity clearly for everyday users.</p>
 
 ---
 
@@ -57,7 +57,7 @@ Risk Gauge + Plain-English Dynamic Summary
 
 ## Dataset & Feature Engineering
 
-This project follows the **PaySim Mobile Money Fraud** dataset schema (excluded from GitHub due to large file size).
+<p align="justify">This project follows the <strong>PaySim Mobile Money Fraud</strong> dataset schema (excluded from GitHub due to large file size).</p>
 
 ### Input Features Used in the App
 | Field | Description |
@@ -73,7 +73,7 @@ This project follows the **PaySim Mobile Money Fraud** dataset schema (excluded 
 - `errorBalanceOrig = newbalanceOrig + amount - oldbalanceOrg`
 - `errorBalanceDest = oldbalanceDest + amount - newbalanceDest`
 
-If a sender's or receiver's updated balance does not match the transaction amount, the difference becomes non-zero — an important indicator of suspicious activity. Both `train.py` and `app.py` call the exact same `add_features()` function so there is no mismatch between training and prediction.
+<p align="justify">If a sender's or receiver's updated balance does not match the transaction amount, the difference becomes non-zero — an important indicator of suspicious activity. Both <code>train.py</code> and <code>app.py</code> call the exact same <code>add_features()</code> function so there is no mismatch between training and prediction.</p>
 
 ---
 
