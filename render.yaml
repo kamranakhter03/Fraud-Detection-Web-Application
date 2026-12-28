@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: fraudguard-ml
+    name: fraud-detect-app
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
