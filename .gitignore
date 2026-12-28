@@ -1,6 +1,26 @@
-.venv/
+# Python cache & compiled files
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables & secrets
 .env
+.env.*
+
+# Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Raw large datasets
 data/*.csv
+
+# Personal/internal notes (not needed publicly)
+Documentation/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
