@@ -101,7 +101,7 @@ If a sender's or receiver's updated balance does not match the transaction amoun
 - **Language:** Python
 - **Data & Machine Learning:** Pandas, NumPy, Scikit-learn, Joblib
 - **Backend & Server:** Flask, Gunicorn
-- **Frontend:** HTML5, CSS3, minimal vanilla JavaScript
+- **Frontend:** HTML5, CSS3
 - **Notebook:** Jupyter (`Fraud_Detection_Analysis.ipynb`)
 - **Deployment Ready:** Render Blueprint (`render.yaml`)
 
@@ -166,41 +166,6 @@ python app.py
 ```text
 http://127.0.0.1:5000
 ```
-
----
-
-## API Usage Example
-
-**Endpoint:** `POST /predict` (`Content-Type: application/json`)
-
-```bash
-curl -X POST http://127.0.0.1:5000/predict \
-  -H "Content-Type: application/json" \
-  -d '{
-    "type": "TRANSFER",
-    "amount": 181000,
-    "oldbalanceOrg": 181000,
-    "newbalanceOrig": 0,
-    "oldbalanceDest": 0,
-    "newbalanceDest": 0
-  }'
-```
-
-**Health Check:** `GET /health`
-
----
-
-## Retraining the Model (Optional)
-
-1. Download the PaySim dataset (`PS_20174392719_1491204439457_log.csv`) from Kaggle.
-2. Save it inside the project as `data/transactions.csv`.
-3. Run:
-   ```bash
-   python train.py
-   ```
-4. This compares Logistic Regression, Decision Tree, and Random Forest using a 3-way Train/Validation/Test split and saves the updated `model/fraud_model.pkl` and `model/model_metrics.json`.
-
----
 
 ## Author
 
