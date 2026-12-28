@@ -2,7 +2,7 @@
 
 <p align="justify">A real-time <strong>Mobile Money Transaction Fraud Detection</strong> web application built with <strong>Python, Scikit-learn, Flask, HTML, and CSS</strong>. It analyzes payment type and sender/receiver account balances to estimate fraud risk and provides a clear, user-friendly summary with actionable guidance.</p>
 
-> **Live Demo:** *Deployment URL will be added here once deployed.*
+> **Live Demo:** [https://fraud-detect-app.onrender.com](https://fraud-detect-app.onrender.com)
 
 ---
 
