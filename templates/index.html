@@ -3,119 +3,187 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Transaction Fraud Detection | ML Web App</title>
+  <title>FraudGuard — Transaction Fraud Detection</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #0f172a;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --safe: #10b981;
-      --warn: #f59e0b;
-      --danger: #ef4444;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --faint: #64748b;
+      --brand: #1d4ed8;
+      --brand-hover: #1e40af;
+      --brand-soft: #eff6ff;
+      --safe: #047857;
+      --safe-bg: #ecfdf5;
+      --safe-border: #a7f3d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%, #070b14 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 32px 16px 48px;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 780px;
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 26px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    h1 {
-      font-size: clamp(1.7rem, 4vw, 2.3rem);
+    .brand-title {
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      color: var(--text);
     }
 
-    header p {
+    .brand-sub {
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    .model-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+    }
+
+    .intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .intro h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .intro p {
+      font-size: 14px;
       color: var(--muted);
-      font-size: 0.96rem;
       max-width: 560px;
-      margin: 0 auto;
+    }
+
+    .samples {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sample-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      margin-right: 2px;
+    }
+
+    .btn-sample {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn-sample:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
     }
 
     .card {
-      background: rgba(17, 24, 39, 0.92);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 26px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.05);
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
+    .group {
+      margin-bottom: 22px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
 
-    .toolbar span {
+    .group:last-of-type {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .group-title {
       font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-    }
-
-    .sample-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn-chip {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .btn-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      color: var(--faint);
+      margin-bottom: 12px;
     }
 
     .grid {
@@ -130,90 +198,95 @@
       gap: 6px;
     }
 
-    .field label {
+    label {
       font-size: 13px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: var(--text);
     }
 
     .hint {
-      font-size: 11px;
-      color: var(--muted);
+      font-size: 12px;
+      color: var(--faint);
     }
 
     input, select {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
       color: var(--text);
       font-size: 14px;
+      font-variant-numeric: tabular-nums;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
 
     input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      border-color: var(--brand);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
     .actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       margin-top: 22px;
     }
 
     .btn-primary {
       flex: 1;
-      padding: 13px 18px;
+      padding: 12px 20px;
       border: none;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-dark), #2563eb);
+      background: var(--brand);
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
+      transition: background 0.15s;
     }
 
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-primary:hover { background: var(--brand-hover); }
 
     .btn-secondary {
-      padding: 13px 18px;
+      padding: 12px 18px;
       border-radius: 10px;
-      border: 1px solid #334155;
-      background: transparent;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--muted);
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-secondary:hover { color: var(--text); border-color: #64748b; }
+    .btn-secondary:hover { color: var(--text); background: var(--subtle); }
 
     .result {
       margin-top: 22px;
-      padding: 20px;
-      border-radius: 14px;
-      border: 1px solid transparent;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.05);
     }
 
     .result.fraud {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.45);
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
     }
 
     .result.safe {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--safe-bg);
+      border-color: var(--safe-border);
     }
 
     .result.error {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fde68a;
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
       font-size: 14px;
+      font-weight: 500;
     }
 
     .result-head {
@@ -222,226 +295,256 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .result-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--faint);
+      margin-bottom: 2px;
     }
 
     .result-title {
-      font-size: 1.2rem;
+      font-size: 20px;
       font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    .fraud .result-title { color: #fca5a5; }
-    .safe .result-title { color: #6ee7b7; }
+    .fraud .result-title { color: var(--danger); }
+    .safe .result-title { color: var(--safe); }
 
-    .risk-pill {
+    .risk-badge {
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
-    .risk-High { background: rgba(239, 68, 68, 0.25); color: #fecaca; }
-    .risk-Medium { background: rgba(245, 158, 11, 0.25); color: #fde68a; }
-    .risk-Low { background: rgba(16, 185, 129, 0.25); color: #a7f3d0; }
+    .risk-High { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .risk-Medium { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .risk-Low { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
 
     .meter-label {
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      color: #cbd5e1;
+      font-weight: 600;
+      color: var(--text);
       margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
     }
 
     .meter {
-      height: 12px;
+      height: 10px;
       border-radius: 999px;
-      background: #0f172a;
+      background: rgba(15, 23, 42, 0.08);
       overflow: hidden;
-      border: 1px solid #334155;
     }
 
     .meter-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.4s ease;
     }
 
-    .fraud .meter-fill { background: linear-gradient(90deg, #f97316, #ef4444); }
-    .safe .meter-fill { background: linear-gradient(90deg, #10b981, #38bdf8); }
+    .fraud .meter-fill { background: #dc2626; }
+    .safe .meter-fill { background: #059669; }
 
-    .meta-grid {
+    .metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
+      gap: 12px;
+      margin-top: 18px;
     }
 
-    .meta-item {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(51, 65, 85, 0.6);
+    .metric-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 12px 14px;
     }
 
-    .meta-item small {
+    .metric-card small {
       display: block;
       font-size: 11px;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--faint);
       margin-bottom: 2px;
     }
 
-    .meta-item strong {
-      font-size: 14px;
+    .metric-card strong {
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
       color: var(--text);
     }
 
-    footer {
-      text-align: center;
-      margin-top: 20px;
+    .disclaimer {
+      margin-top: 14px;
       font-size: 12px;
       color: var(--muted);
     }
 
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: 1fr; }
-      .meta-grid { grid-template-columns: 1fr; }
-      .card { padding: 18px; }
+    footer {
+      max-width: 920px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    @media (max-width: 640px) {
+      .grid, .metrics { grid-template-columns: 1fr; }
+      .card, .result { padding: 18px; }
+      .intro h1 { font-size: 22px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">Logistic Regression · Flask API</div>
-      <h1>Transaction Fraud Detection</h1>
-      <p>Analyze financial transaction balances and transaction type to estimate fraud probability in real time.</p>
-    </header>
-
-    <main class="card">
-      <div class="toolbar">
-        <span>Quick Test Samples</span>
-        <div class="sample-buttons">
-          <button type="button" class="btn-chip" onclick="fillSample('safe')">Legitimate Payment</button>
-          <button type="button" class="btn-chip" onclick="fillSample('fraud')">Suspicious Transfer</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">FraudGuard</div>
+          <div class="brand-sub">Transaction Risk Scoring System</div>
         </div>
       </div>
+      <span class="model-tag">Logistic Regression · PaySim Features</span>
+    </div>
+  </header>
 
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Analyze a Transaction</h1>
+        <p>Enter transaction type and sender/receiver balance details to estimate fraud likelihood using the trained classification model.</p>
+      </div>
+      <div class="samples">
+        <span class="sample-label">Samples:</span>
+        <button type="button" class="btn-sample" onclick="fillSample('safe')">Legitimate Payment</button>
+        <button type="button" class="btn-sample" onclick="fillSample('fraud')">Suspicious Transfer</button>
+      </div>
+    </div>
+
+    <section class="card">
       <form id="fraud-form" method="post" action="/predict">
-        <div class="grid">
-          <div class="field">
-            <label for="type">Transaction Type</label>
-            <select id="type" name="type" required>
-              {% for t in types %}
-                <option value="{{ t }}" {% if form.get('type') == t %}selected{% endif %}>{{ t }}</option>
-              {% endfor %}
-            </select>
-            <span class="hint">PaySim category: TRANSFER &amp; CASH_OUT carry highest risk</span>
+        <div class="group">
+          <div class="group-title">Transaction Details</div>
+          <div class="grid">
+            <div class="field">
+              <label for="type">Transaction Type</label>
+              <select id="type" name="type" required>
+                {% for t in types %}
+                  <option value="{{ t }}" {% if form.get('type') == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+              </select>
+              <span class="hint">TRANSFER and CASH_OUT typically carry higher fraud exposure.</span>
+            </div>
+            <div class="field">
+              <label for="amount">Transaction Amount</label>
+              <input id="amount" name="amount" type="number" min="0" step="any" required placeholder="e.g. 1850.00" value="{{ form.get('amount', '') }}">
+              <span class="hint">Exact value moved in this transaction.</span>
+            </div>
           </div>
+        </div>
 
-          <div class="field">
-            <label for="amount">Transaction Amount</label>
-            <input id="amount" name="amount" type="number" min="0" step="any" required placeholder="e.g. 1500.00" value="{{ form.get('amount', '') }}">
-            <span class="hint">Amount transferred in this transaction</span>
+        <div class="group">
+          <div class="group-title">Sender Account Balances</div>
+          <div class="grid">
+            <div class="field">
+              <label for="oldbalanceOrg">Balance Before Transaction</label>
+              <input id="oldbalanceOrg" name="oldbalanceOrg" type="number" min="0" step="any" required placeholder="e.g. 12000.00" value="{{ form.get('oldbalanceOrg', '') }}">
+            </div>
+            <div class="field">
+              <label for="newbalanceOrig">Balance After Transaction</label>
+              <input id="newbalanceOrig" name="newbalanceOrig" type="number" min="0" step="any" required placeholder="e.g. 10150.00" value="{{ form.get('newbalanceOrig', '') }}">
+            </div>
           </div>
+        </div>
 
-          <div class="field">
-            <label for="oldbalanceOrg">Sender Balance (Before)</label>
-            <input id="oldbalanceOrg" name="oldbalanceOrg" type="number" min="0" step="any" required placeholder="e.g. 5000.00" value="{{ form.get('oldbalanceOrg', '') }}">
-          </div>
-
-          <div class="field">
-            <label for="newbalanceOrig">Sender Balance (After)</label>
-            <input id="newbalanceOrig" name="newbalanceOrig" type="number" min="0" step="any" required placeholder="e.g. 3500.00" value="{{ form.get('newbalanceOrig', '') }}">
-          </div>
-
-          <div class="field">
-            <label for="oldbalanceDest">Receiver Balance (Before)</label>
-            <input id="oldbalanceDest" name="oldbalanceDest" type="number" min="0" step="any" required placeholder="e.g. 1000.00" value="{{ form.get('oldbalanceDest', '') }}">
-          </div>
-
-          <div class="field">
-            <label for="newbalanceDest">Receiver Balance (After)</label>
-            <input id="newbalanceDest" name="newbalanceDest" type="number" min="0" step="any" required placeholder="e.g. 2500.00" value="{{ form.get('newbalanceDest', '') }}">
+        <div class="group">
+          <div class="group-title">Receiver Account Balances</div>
+          <div class="grid">
+            <div class="field">
+              <label for="oldbalanceDest">Balance Before Transaction</label>
+              <input id="oldbalanceDest" name="oldbalanceDest" type="number" min="0" step="any" required placeholder="e.g. 4000.00" value="{{ form.get('oldbalanceDest', '') }}">
+            </div>
+            <div class="field">
+              <label for="newbalanceDest">Balance After Transaction</label>
+              <input id="newbalanceDest" name="newbalanceDest" type="number" min="0" step="any" required placeholder="e.g. 5850.00" value="{{ form.get('newbalanceDest', '') }}">
+            </div>
           </div>
         </div>
 
         <div class="actions">
-          <button type="submit" class="btn-primary">Analyze Transaction</button>
-          <button type="button" class="btn-secondary" onclick="clearForm()">Clear</button>
+          <button type="submit" class="btn-primary">Run Fraud Assessment</button>
+          <button type="button" class="btn-secondary" onclick="document.getElementById('fraud-form').reset()">Reset</button>
         </div>
       </form>
+    </section>
 
-      {% if error %}
-        <div class="result error">{{ error }}</div>
-      {% elif result %}
-        <section class="result {{ 'fraud' if result.is_fraud else 'safe' }}">
-          <div class="result-head">
+    {% if error %}
+      <section class="result error">{{ error }}</section>
+    {% elif result %}
+      <section class="result {{ 'fraud' if result.is_fraud else 'safe' }}" id="result-section">
+        <div class="result-head">
+          <div>
+            <div class="result-kicker">Model Assessment</div>
             <div class="result-title">{{ result.prediction }}</div>
-            <span class="risk-pill risk-{{ result.risk_level }}">{{ result.risk_level }} Risk</span>
           </div>
+          <span class="risk-badge risk-{{ result.risk_level }}">{{ result.risk_level }} Risk</span>
+        </div>
 
-          <div class="meter-label">
-            <span>Predicted Fraud Probability</span>
-            <strong>{{ result.fraud_percent }}%</strong>
-          </div>
-          <div class="meter">
-            <div class="meter-fill" style="width: {{ result.fraud_percent }}%;"></div>
-          </div>
+        <div class="meter-label">
+          <span>Estimated Fraud Probability</span>
+          <strong>{{ result.fraud_percent }}%</strong>
+        </div>
+        <div class="meter">
+          <div class="meter-fill" style="width: {{ result.fraud_percent }}%;"></div>
+        </div>
 
-          <div class="meta-grid">
-            <div class="meta-item">
-              <small>Decision Threshold</small>
-              <strong>{{ (result.threshold * 100) | round(2) }}%</strong>
-            </div>
-            <div class="meta-item">
-              <small>Sender Balance Error</small>
-              <strong>{{ result.error_balance_orig }}</strong>
-            </div>
-            <div class="meta-item">
-              <small>Receiver Balance Error</small>
-              <strong>{{ result.error_balance_dest }}</strong>
-            </div>
+        <div class="metrics">
+          <div class="metric-card">
+            <small>Decision Threshold</small>
+            <strong>{{ (result.threshold * 100) | round(2) }}%</strong>
           </div>
-        </section>
-      {% endif %}
-    </main>
+          <div class="metric-card">
+            <small>Sender Balance Discrepancy</small>
+            <strong>{{ result.error_balance_orig }}</strong>
+          </div>
+          <div class="metric-card">
+            <small>Receiver Balance Discrepancy</small>
+            <strong>{{ result.error_balance_dest }}</strong>
+          </div>
+        </div>
 
-    <footer>
-      Built by Mohammad Kamran Akhter · Real-time predictions powered by saved scikit-learn Logistic Regression pipeline
-    </footer>
-  </div>
+        <p class="disclaimer">This score is a model-generated probability estimate based on historical PaySim transaction patterns and balance-reconciliation features. It should assist—not replace—manual fraud review.</p>
+      </section>
+    {% endif %}
+  </main>
+
+  <footer>Built by Mohammad Kamran Akhter · Flask &amp; Scikit-learn Production Inference API</footer>
 
   <script>
     function fillSample(kind) {
       const samples = {
-        safe: {
-          type: 'PAYMENT',
-          amount: 1850,
-          oldbalanceOrg: 12000,
-          newbalanceOrig: 10150,
-          oldbalanceDest: 4000,
-          newbalanceDest: 5850
-        },
-        fraud: {
-          type: 'TRANSFER',
-          amount: 181000,
-          oldbalanceOrg: 181000,
-          newbalanceOrig: 0,
-          oldbalanceDest: 0,
-          newbalanceDest: 0
-        }
+        safe: { type: 'PAYMENT', amount: 1850, oldbalanceOrg: 12000, newbalanceOrig: 10150, oldbalanceDest: 4000, newbalanceDest: 5850 },
+        fraud: { type: 'TRANSFER', amount: 181000, oldbalanceOrg: 181000, newbalanceOrig: 0, oldbalanceDest: 0, newbalanceDest: 0 }
       };
-      const data = samples[kind];
-      Object.keys(data).forEach(function (key) {
-        const el = document.getElementById(key);
-        if (el) el.value = data[key];
+      Object.entries(samples[kind]).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
       });
-    }
-
-    function clearForm() {
-      document.getElementById('fraud-form').reset();
     }
   </script>
 </body>
